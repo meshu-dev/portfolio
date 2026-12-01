@@ -22,7 +22,11 @@ console.log('projects', projects)
         <div class="flex flex-col md:col-span-7">
           <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-highlighted">{{ project.name }}</h2>
           <p class="mt-3 max-w-[52ch] font-serif text-xl text-toned">{{ project.description }}</p>
-          <p class="mt-4 text-muted">{{ project.technologies.join(', ') }}</p>
+          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+            <li v-for="technology of project.technologies" :key="technology">
+              <UBadge color="primary" variant="subtle" size="lg" class="font-semibold">{{ technology }}</UBadge>
+            </li>
+          </ul>
           <div class="mt-auto flex flex-wrap gap-3 pt-8">
             <UButton :to="project.url" target="_blank">View</UButton>
             <GitRepoButton :repositories="project.repositories">View</GitRepoButton>
