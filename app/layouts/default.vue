@@ -47,6 +47,10 @@ if (intro?.sites) {
   }
 }
 
+// Every site icon should look the same width and height. The YouTube logo is wide (24 x 16.9), so it is stretched
+// vertically to fill the same square as the GitHub and LinkedIn logos.
+const iconClass = (icon?: string) => ['size-5', icon?.includes('youtube') ? 'scale-y-[1.419]' : '']
+
 const mobileSiteItems = computed<NavigationMenuItem[]>(() => siteItems)
 </script>
 
@@ -82,6 +86,7 @@ const mobileSiteItems = computed<NavigationMenuItem[]>(() => siteItems)
           target="_blank"
           :icon="site.icon"
           :aria-label="site.name"
+          :ui="{ leadingIcon: iconClass(site.icon) }"
           class="hidden md:flex"
         />
         <UColorModeButton class="hover:cursor-pointer" />
