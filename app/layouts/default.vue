@@ -111,7 +111,7 @@ const mobileSiteItems = computed<NavigationMenuItem[]>(() => siteItems)
             href="https://nuxt.com"
             class="font-semibold text-highlighted hover:underline underline-offset-4"
             target="_blank"
-            >Nuxt.js</a
+            >Nuxt</a
           >
         </p>
       </template>
