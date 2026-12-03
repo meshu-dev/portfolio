@@ -107,7 +107,7 @@ describe('Default layout', () => {
 
     // Assert
     expect(footer.find('a[href="https://laravel.com"]').text()).toBe('Laravel')
-    expect(footer.find('a[href="https://nuxt.com"]').text()).toBe('Nuxt.js')
+    expect(footer.find('a[href="https://nuxt.com"]').text()).toBe('Nuxt')
     expect(footer.text()).toContain(`Copyright © ${new Date().getFullYear()} Mesh Pro. All rights reserved`)
   })
 })
