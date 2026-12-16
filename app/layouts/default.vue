@@ -101,10 +101,10 @@ const mobileSiteItems = computed<NavigationMenuItem[]>(() => siteItems)
         <p class="text-muted text-sm">
           Built with
           <a
-            href="https://laravel.com"
+            href="https://laravel.com/php"
             class="font-semibold text-highlighted hover:underline underline-offset-4"
             target="_blank"
-            >Laravel</a
+            >Laravel PHP</a
           >
           &amp;
           <a

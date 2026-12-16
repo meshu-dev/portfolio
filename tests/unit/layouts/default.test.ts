@@ -106,7 +106,7 @@ describe('Default layout', () => {
     const footer = wrapper.find('footer')
 
     // Assert
-    expect(footer.find('a[href="https://laravel.com"]').text()).toBe('Laravel')
+    expect(footer.find('a[href="https://laravel.com/php"]').text()).toBe('Laravel PHP')
     expect(footer.find('a[href="https://nuxt.com"]').text()).toBe('Nuxt')
     expect(footer.text()).toContain(`Copyright © ${new Date().getFullYear()} Mesh Pro. All rights reserved`)
   })
