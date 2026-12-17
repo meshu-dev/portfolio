@@ -59,7 +59,7 @@ describe('Default layout', () => {
     expect(current.map((link) => link.text())).toStrictEqual([label])
   })
 
-  it('does not show the developer\'s site links in the header', async () => {
+  it("does not show the developer's site links in the header", async () => {
     // Arrange
     setSiteData(makePortfolio())
 
