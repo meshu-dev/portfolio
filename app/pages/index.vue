@@ -25,6 +25,10 @@ const links = ref<ButtonProps[]>([
     variant: 'outline'
   }
 ])
+
+// Every site icon should look the same width and height. The YouTube logo is wide (24 x 16.9), so it is stretched
+// vertically to fill the same square as the GitHub and LinkedIn logos.
+const iconClass = (icon?: string) => ['size-5', icon?.includes('youtube') ? 'scale-y-[1.419]' : '']
 </script>
 
 <template>
@@ -37,6 +41,21 @@ const links = ref<ButtonProps[]>([
     <p class="mt-8 max-w-2xl text-xl sm:text-2xl font-serif text-toned">{{ intro.line2 }}</p>
     <div class="mt-10 flex flex-wrap gap-3">
       <UButton v-for="(link, index) in links" :key="index" size="xl" v-bind="link" />
+      <div v-if="intro.sites?.length" class="flex items-center gap-1 sm:ml-2 sm:border-l sm:border-accented sm:pl-4">
+        <UButton
+          v-for="site of intro.sites"
+          :key="site.name"
+          color="neutral"
+          variant="ghost"
+          size="xl"
+          class="rounded-full px-3 text-muted hover:text-highlighted"
+          :to="site.url"
+          target="_blank"
+          :icon="site.icon"
+          :aria-label="site.name"
+          :ui="{ leadingIcon: iconClass(site.icon) }"
+        />
+      </div>
     </div>
     <div v-if="lastStreamedAt" class="mt-16 sm:mt-24">
       <p class="text-xl sm:text-2xl">

@@ -49,6 +49,32 @@ describe('Home page', () => {
     expect(wrapper.find('a[href="https://cv.example.com/alex.pdf"]').text()).toBe('View CV')
   })
 
+  it("shows an icon link for each of the developer's sites", async () => {
+    // Arrange
+    setSiteData(makePortfolio())
+
+    // Act
+    const wrapper = await mountSuspended(Index)
+
+    // Assert
+    expect(wrapper.find('a[aria-label="GitHub"]').attributes('href')).toBe('https://github.com/example')
+    expect(wrapper.find('a[aria-label="YouTube"]').attributes('href')).toBe('https://www.youtube.com/@Mesh-Pro')
+    expect(wrapper.find('a[aria-label="GitHub"]').attributes('target')).toBe('_blank')
+  })
+
+  it('shows no site links when the intro has no sites', async () => {
+    // Arrange
+    const portfolio = makePortfolio()
+    portfolio.data.intro.sites = undefined as never
+    setSiteData(portfolio)
+
+    // Act
+    const wrapper = await mountSuspended(Index)
+
+    // Assert
+    expect(wrapper.find('a[aria-label="GitHub"]').exists()).toBe(false)
+  })
+
   describe('last coding session', () => {
     it('links to the stream on YouTube and says how long ago the last stream ended', async () => {
       // Arrange

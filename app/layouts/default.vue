@@ -31,27 +31,6 @@ const menuItems = computed<NavigationMenuItem[]>(() => [
     active: route.path.startsWith('/contact')
   }
 ])
-
-const intro = getIntro()
-
-const siteItems: NavigationMenuItem[] = []
-
-if (intro?.sites) {
-  for (const site of intro.sites) {
-    siteItems.push({
-      label: site.name,
-      icon: site.icon,
-      to: site.url,
-      target: '_blank'
-    })
-  }
-}
-
-// Every site icon should look the same width and height. The YouTube logo is wide (24 x 16.9), so it is stretched
-// vertically to fill the same square as the GitHub and LinkedIn logos.
-const iconClass = (icon?: string) => ['size-5', icon?.includes('youtube') ? 'scale-y-[1.419]' : '']
-
-const mobileSiteItems = computed<NavigationMenuItem[]>(() => siteItems)
 </script>
 
 <template>
@@ -66,30 +45,21 @@ const mobileSiteItems = computed<NavigationMenuItem[]>(() => siteItems)
         <SiteLogo class="h-6 w-auto" />
       </template>
 
-      <UNavigationMenu :items="menuItems" variant="link" highlight class="font-medium" />
-
       <template #body>
         <UNavigationMenu orientation="vertical" :items="menuItems" />
-        <div class="block md:hidden">
-          <USeparator class="my-4" />
-          <UNavigationMenu orientation="vertical" :items="mobileSiteItems" />
-        </div>
       </template>
 
       <template #right>
-        <UButton
-          v-for="site of intro?.sites"
-          :key="site.name"
-          color="neutral"
-          variant="ghost"
-          :to="site.url"
-          target="_blank"
-          :icon="site.icon"
-          :aria-label="site.name"
-          :ui="{ leadingIcon: iconClass(site.icon) }"
-          class="hidden md:flex"
-        />
-        <UColorModeButton class="hover:cursor-pointer" />
+        <div class="flex items-center gap-1.5">
+          <UNavigationMenu :items="menuItems" variant="link" highlight class="hidden font-medium lg:flex" />
+          <span class="mr-1.5 ml-2 hidden h-4 w-px bg-accented lg:block" aria-hidden="true" />
+          <UColorModeButton
+            color="neutral"
+            variant="link"
+            size="sm"
+            class="text-muted hover:cursor-pointer hover:text-highlighted"
+          />
+        </div>
       </template>
     </UHeader>
     <UContainer class="min-h-[610px] py-12 sm:py-20">

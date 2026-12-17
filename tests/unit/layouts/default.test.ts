@@ -59,7 +59,7 @@ describe('Default layout', () => {
     expect(current.map((link) => link.text())).toStrictEqual([label])
   })
 
-  it("shows an icon link for each of the developer's sites", async () => {
+  it('does not show the developer\'s site links in the header', async () => {
     // Arrange
     setSiteData(makePortfolio())
 
@@ -67,34 +67,8 @@ describe('Default layout', () => {
     const wrapper = await mountLayout()
 
     // Assert
-    expect(wrapper.find('a[aria-label="GitHub"]').attributes('href')).toBe('https://github.com/example')
-    expect(wrapper.find('a[aria-label="YouTube"]').attributes('href')).toBe('https://www.youtube.com/@Mesh-Pro')
-    expect(wrapper.find('a[aria-label="GitHub"]').attributes('target')).toBe('_blank')
-  })
-
-  it('shows no site links when the intro is missing', async () => {
-    // Arrange
-    setSiteData(undefined)
-
-    // Act
-    const wrapper = await mountLayout()
-
-    // Assert
     expect(wrapper.find('a[aria-label="GitHub"]').exists()).toBe(false)
     expect(wrapper.find('a[aria-label="YouTube"]').exists()).toBe(false)
-  })
-
-  it('shows no site links when the intro has no sites', async () => {
-    // Arrange
-    const portfolio = makePortfolio()
-    portfolio.data.intro.sites = undefined as never
-    setSiteData(portfolio)
-
-    // Act
-    const wrapper = await mountLayout()
-
-    // Assert
-    expect(wrapper.find('a[aria-label="GitHub"]').exists()).toBe(false)
   })
 
   it('credits the stack and shows the current year in the footer', async () => {
