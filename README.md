@@ -1,3 +1,6 @@
+[![CI](https://github.com/meshu-dev/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/meshu-dev/portfolio/actions)&nbsp;&nbsp;
+[![Deploy](https://github.com/meshu-dev/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/meshu-dev/portfolio/actions)
+
 Nuxt website for my personal portfolio.
 
 ## Setup
