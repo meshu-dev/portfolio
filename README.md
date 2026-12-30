@@ -25,3 +25,12 @@ npm run dev
 ```
 
 It should be available at [http://localhost:3000](http://localhost:3000).
+
+## Browser tests
+
+The Playwright tests build the app against a fake API, so they don't need Portfolio Admin or a `.env` file.
+
+```bash
+npx playwright install chromium # first time only
+npm run test:e2e
+```

@@ -8,3 +8,9 @@ dist
 coverage
 node_modules
 package-lock.json
+
+# Browser tests
+.nuxt-e2e
+.output-e2e
+playwright-report
+test-results

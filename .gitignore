@@ -25,3 +25,9 @@ logs
 
 # Test coverage reports
 coverage
+
+# Browser tests
+.nuxt-e2e
+.output-e2e
+playwright-report
+test-results

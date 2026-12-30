@@ -10,9 +10,10 @@ npm run build          # production build (needs the API running, see Rendering)
 npm run lint           # ESLint (lint:fix to fix)
 npm run format:check   # Prettier (format to fix)
 npm test               # Vitest (test:coverage for coverage)
+npm run test:e2e       # Playwright browser tests against a fake API (in e2e/)
 ```
 
-Before finishing a change, run lint, format:check and test:coverage. CI runs the same four checks plus the build.
+Before finishing a change, run lint, format:check and test:coverage. CI runs the same four checks plus the build and the browser tests.
 
 ## Stack
 
